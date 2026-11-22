@@ -1,9 +1,12 @@
 #include "Room.h"
 #include <iostream>
+#include "Player.h"
+#include "Item.h"
 
 using namespace std;
 
-Room::Room(int x, int y) {
+Room::Room(int x, int y, const Player& player) {
+    this->player = &player;
     this->width = x;
     this->height = y;
 
@@ -48,7 +51,29 @@ bool Room::isWall(int x, int y) const {
     return this->map[y][x] == '#';
 }
 
-void Room::draw(int playerX, int playerY) const {
+void Room::placeItem(Item* item, int x, int y) {
+    if(item != nullptr && !this->isWall(x, y) && this->map[y][x] == ' ') {
+        this->map[y][x] = item->getId();
+    }
+}
+
+char Room::takeItem(int x, int y) {
+    if(this->isWall(x, y)) {
+        return 0;
+    }
+
+    char id = this->map[y][x];
+    if(id < 'a' || id > 'z') {
+        return 0;
+    }
+
+    this->map[y][x] = ' ';
+    return id;
+}
+
+void Room::draw() const {
+    int playerX = this->player->getX();
+    int playerY = this->player->getY();
     cout << endl;
 
     for(int outerCounter = 0; outerCounter < this->height; outerCounter++) {

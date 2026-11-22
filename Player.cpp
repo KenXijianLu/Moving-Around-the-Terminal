@@ -1,5 +1,6 @@
 #include "Player.h"
 #include "Room.h"
+#include "Item.h"
 
 Player::Player(int x, int y) {
     this->x = x;
@@ -14,7 +15,7 @@ int Player::getY() const {
     return this->y;
 }
 
-bool Player::move(char key, const Room& room) {
+bool Player::move(char key, Room& room) {
     int nextX = this->x;
     int nextY = this->y;
 
@@ -37,5 +38,15 @@ bool Player::move(char key, const Room& room) {
 
     this->x = nextX;
     this->y = nextY;
+
+    char id = room.takeItem(this->x, this->y);
+    if(id != 0) {
+        this->inventory.addItem(new Item(id));
+    }
+
     return true;
+}
+
+const Inventory& Player::getInventory() const {
+    return this->inventory;
 }

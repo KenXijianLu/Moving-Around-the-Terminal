@@ -1,5 +1,6 @@
 #ifndef PLAYER_H
 #define PLAYER_H
+#include "Inventory.h"
 
 class Room;
 
@@ -7,12 +8,13 @@ class Player {
     private:
         int x;
         int y;
-
+        Inventory inventory;
     public:
         Player(int x, int y);
         int getX() const;
         int getY() const;
-        bool move(char key, const Room& room);
+        bool move(char key, Room& room);
+        const Inventory& getInventory() const;
 };
 
 #endif

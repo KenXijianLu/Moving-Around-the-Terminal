@@ -50,3 +50,12 @@ bool Player::move(char key, Room& room) {
 const Inventory& Player::getInventory() const {
     return this->inventory;
 }
+
+void Player::placeAt(int x, int y) {
+    this->x = x;
+    this->y = y;
+}
+
+bool Player::hasItem(char id) const {
+    return this->inventory.contains(id);
+}

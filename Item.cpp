@@ -23,6 +23,9 @@ std::string Item::getNameFromId(char id) {
     if(id == 'g') {
         return "gem";
     }
+    if (id == 'p') {
+        return "potion";
+    }
 
     return std::string(1, id);
 }

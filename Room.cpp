@@ -2,11 +2,13 @@
 #include <iostream>
 #include "Player.h"
 #include "Item.h"
+#include "Door.h"
 
 using namespace std;
 
 Room::Room(int x, int y, const Player& player) {
     this->player = &player;
+    this->door = nullptr;
     this->width = x;
     this->height = y;
 
@@ -44,11 +46,28 @@ Room::~Room() {
 }
 
 bool Room::isWall(int x, int y) const {
-    if(x < 0 || x >= this->width || y < 0 || y >= this->height) {
+    if (x < 0 || x >= this->width || y < 0 || y >= this->height) {
+        return true;
+    }
+
+    if (this->door != nullptr &&
+        this->door->getX(this) == x && this->door->getY(this) == y) {
         return true;
     }
 
     return this->map[y][x] == '#';
+}
+
+bool Room::canMove(int x, int y) const {
+    return !this->isWall(x, y);
+}
+
+void Room::setDoor(Door* door) {
+    this->door = door;
+}
+
+Door* Room::getDoor() const {
+    return this->door;
 }
 
 void Room::placeItem(Item* item, int x, int y) {
@@ -78,7 +97,11 @@ void Room::draw() const {
 
     for(int outerCounter = 0; outerCounter < this->height; outerCounter++) {
         for(int innerCounter = 0; innerCounter < this->width; innerCounter++) {
-            if(innerCounter == playerX && outerCounter == playerY) {
+            if (this->door != nullptr &&
+                this->door->getX(this) == innerCounter &&
+                this->door->getY(this) == outerCounter) {
+                cout << '+';
+            } else if (innerCounter == playerX && outerCounter == playerY) {
                 cout << '@';
             } else {
                 cout << this->map[outerCounter][innerCounter];

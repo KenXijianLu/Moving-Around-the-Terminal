@@ -13,6 +13,8 @@ class Player {
         Player(int x, int y);
         int getX() const;
         int getY() const;
+        void placeAt(int x, int y);
+        bool hasItem(char id) const;
         bool move(char key, Room& room);
         const Inventory& getInventory() const;
 };
